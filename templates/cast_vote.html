@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="text-center mb-4">Electronic Ballot</h2>
+        <div class="card p-4">
+            {% if candidates %}
+                <form method="POST">
+                    <div class="list-group mb-4">
+                    {% for c in candidates %}
+                        <label class="list-group-item d-flex gap-3 align-items-center p-3" style="cursor: pointer;">
+                            <input class="form-check-input flex-shrink-0" type="radio" name="candidate_id" value="{{ c.id }}" required style="font-size: 1.5em;">
+                            <span class="pt-1 form-checked-content d-flex align-items-center">
+                                {% if c.party_symbol %}
+                                    <img src="{{ url_for('static', filename='uploads/' + c.party_symbol) }}" alt="Symbol" style="width: 40px; height: 40px; object-fit: contain; margin-right: 15px; border-radius: 5px;">
+                                {% endif %}
+                                <div>
+                                    <strong>{{ c.name }}</strong>
+                                    <span class="d-block text-muted">
+                                        Party: {{ c.party }}
+                                    </span>
+                                </div>
+                            </span>
+                        </label>
+                    {% endfor %}
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 btn-lg" onclick="return confirm('Submit your vote? This action cannot be undone.')">Cast Vote Securely</button>
+                </form>
+            {% else %}
+                <div class="text-center text-muted">
+                    <p>No candidates available for this election yet.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

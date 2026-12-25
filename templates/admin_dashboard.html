@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4 d-flex justify-content-between align-items-center">
+        <h2>Admin Dashboard</h2>
+        <div>
+            {% if is_open %}
+                <span class="badge bg-success me-2">Election is LIVE</span>
+                <a href="{{ url_for('toggle_election') }}" class="btn btn-danger btn-sm me-2">Close Election</a>
+            {% else %}
+                <span class="badge bg-danger me-2">Election is CLOSED</span>
+                <a href="{{ url_for('toggle_election') }}" class="btn btn-success btn-sm me-2">Open Election</a>
+            {% endif %}
+            <a href="{{ url_for('results') }}" class="btn btn-primary btn-sm">View Results</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Pending Voters -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 p-3">
+            <h4 class="mb-3">Pending Voter Applications</h4>
+            {% if voters %}
+                <div class="list-group">
+                {% for v in voters %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ v.name }}</strong> <span class="badge bg-secondary ms-2">Age: {{ v.age }}</span> (DOB: {{ v.dob }})<br>
+                            <small class="text-muted">Aadhar: {{ v.aadhar }} | Phone: {{ v.phone }}</small>
+                        </div>
+                        <div>
+                            <a href="{{ url_for('approve_voter', id=v.id) }}" class="btn btn-sm btn-success">Approve</a>
+                            <a href="{{ url_for('reject_voter', id=v.id) }}" class="btn btn-sm btn-danger">Reject</a>
+                        </div>
+                    </div>
+                {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">No pending voters.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Pending Candidates -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 p-3">
+            <h4 class="mb-3">Pending Candidate Nominations</h4>
+            {% if candidates %}
+                <div class="list-group">
+                {% for c in candidates %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ c.name }}</strong> (Party: {{ c.party }})<br>
+                            <small class="text-muted">Aadhar: {{ c.aadhar }} | Qual: {{ c.qualification }}</small>
+                        </div>
+                        <div>
+                            <a href="{{ url_for('approve_candidate', id=c.id) }}" class="btn btn-sm btn-success">Approve</a>
+                            <a href="{{ url_for('reject_candidate', id=c.id) }}" class="btn btn-sm btn-danger">Reject</a>
+                        </div>
+                    </div>
+                {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">No pending candidates.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Approved Voters (Credentials Recovery) -->
+    <div class="col-12 mb-4">
+        <div class="card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0">Approved Voters (Credentials Recovery)</h4>
+                <button class="btn btn-secondary btn-sm" type="button" onclick="toggleCredentials()">
+                    Show/Hide Credentials
+                </button>
+            </div>
+            <div class="collapse" id="approvedVotersTable">
+                {% if approved_voters %}
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Aadhar</th>
+                                    <th>Phone</th>
+                                    <th>Voter ID</th>
+                                    <th>Password</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for av in approved_voters %}
+                                <tr>
+                                    <td>{{ av.name }}</td>
+                                    <td>{{ av.aadhar }}</td>
+                                    <td>{{ av.phone }}</td>
+                                    <td><strong>{{ av.voter_id }}</strong></td>
+                                    <td><code>{{ av.password }}</code></td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">No approved voters.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Password Modal for Credentials -->
+<div class="modal fade" id="passwordModal" tabindex="-1" aria-labelledby="passwordModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="passwordModalLabel">Admin Password</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <input type="password" id="modalPasswordInput" class="form-control" placeholder="Enter password">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="checkModalPassword()">Unlock</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var passwordModal;
+document.addEventListener("DOMContentLoaded", function() {
+    passwordModal = new bootstrap.Modal(document.getElementById('passwordModal'));
+});
+
+function toggleCredentials() {
+    var table = document.getElementById("approvedVotersTable");
+    if (table.classList.contains("show")) {
+        table.classList.remove("show");
+    } else {
+        document.getElementById("modalPasswordInput").value = "";
+        passwordModal.show();
+    }
+}
+
+function checkModalPassword() {
+    var pwd = document.getElementById("modalPasswordInput").value;
+    if (pwd === "admin123") {
+        passwordModal.hide();
+        document.getElementById("approvedVotersTable").classList.add("show");
+    } else {
+        alert("Incorrect password!");
+    }
+}
+</script>
+{% endblock %}

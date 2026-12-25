@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+    .welcome-container { font-family: 'Outfit', sans-serif; }
+    .welcome-title {
+        font-weight: 700 !important;
+        background: linear-gradient(135deg, #0d6efd, #0dcaf0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+<div class="welcome-container row justify-content-center text-center mt-5">
+    <div class="col-md-8">
+        <h1 class="display-4 welcome-title mb-4">Welcome to VoteSecure</h1>
+        <p class="lead mb-5">The most secure, transparent, and easy way to cast your vote.</p>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 p-4">
+                    <h3>Voters</h3>
+                    <p>Apply for your secure Voter ID to participate in the election.</p>
+                    <a href="{{ url_for('voter_register') }}" class="btn btn-primary mt-auto">Apply Now</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4">
+                    <h3>Candidates</h3>
+                    <p>Submit your nomination to run in the upcoming election.</p>
+                    <a href="{{ url_for('candidate_register') }}" class="btn btn-outline-primary mt-auto">Nominate</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4">
+                    <h3>Voter Login</h3>
+                    <p>Already approved? Log in here to verify your OTP and cast your vote.</p>
+                    <a href="{{ url_for('voter_login') }}" class="btn btn-success mt-auto">Login to Vote</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

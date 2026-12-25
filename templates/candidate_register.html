@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h3 class="mb-4 text-center">Candidate Nomination</h3>
+            <form method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label>Full Name</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>Aadhar Number (12 Digits)</label>
+                    <input type="text" name="aadhar" class="form-control" pattern="\d{12}" required>
+                </div>
+                <div class="mb-3">
+                    <label>Date of Birth</label>
+                    <input type="date" name="dob" class="form-control" max="{{ max_date }}" required>
+                    <small class="text-muted">You must be at least 25 years old.</small>
+                </div>
+                <div class="mb-3">
+                    <label>Political Party</label>
+                    <input type="text" name="party" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>Educational Qualification</label>
+                    <input type="text" name="qualification" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>Party Symbol (Optional Image)</label>
+                    <input type="file" name="party_symbol" class="form-control" accept="image/*">
+                </div>
+                <button type="submit" class="btn btn-outline-primary w-100">Submit Nomination</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
