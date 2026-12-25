@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center text-center mt-5">
+    <div class="col-md-6">
+        <div class="card p-5 border-danger border-2">
+            <h1 class="text-danger mb-3">Election Closed</h1>
+            <h4>The voting period has ended or has not started yet.</h4>
+            <p class="text-muted mt-3">Please check back later or view the results.</p>
+            <a href="{{ url_for('results') }}" class="btn btn-primary mt-4">View Results</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
