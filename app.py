@@ -8,7 +8,10 @@ from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 app.secret_key = 'super-secure-vote-secret'
-DB_FILE = 'voting.db'
+DB_FILE = os.environ.get(
+    'DATABASE_PATH',
+    '/tmp/voting.db' if os.environ.get('VERCEL') else 'voting.db'
+)
 UPLOAD_FOLDER = 'static/uploads'
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
